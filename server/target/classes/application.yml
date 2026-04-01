@@ -1,0 +1,39 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:financialtrap}
+    username: ${DB_USERNAME:financialtrap}
+    password: ${DB_PASSWORD:changeme}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+financialtrap:
+  ai:
+    provider: ollama
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      model: ${OLLAMA_MODEL:llama3.1}
+    ocr:
+      base-url: ${OCR_BASE_URL:http://localhost:8884}
+      endpoint: /tesseract
+  currency:
+    default: PHP
+    symbol: "₱"
+    locale: en-PH
+  uploads:
+    path: ${UPLOAD_PATH:./data/uploads}
