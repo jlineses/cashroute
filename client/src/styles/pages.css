@@ -1,5 +1,5 @@
 /* ============================================
-   FinancialTrap — Page Styles
+   CashRoute — Page Styles
    ============================================ */
 
 /* === Page Headers === */
@@ -43,17 +43,22 @@
   position: relative;
   overflow: hidden;
 }
+
 .summary-card::before {
   content: '';
   position: absolute;
-  top: 0; left: 0; right: 0;
+  top: 0;
+  left: 0;
+  right: 0;
   height: 3px;
   background: var(--card-accent, var(--accent-teal));
 }
+
 .summary-card:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-glow);
 }
+
 .summary-card .label {
   font-size: 0.75rem;
   font-weight: 600;
@@ -62,6 +67,7 @@
   letter-spacing: 0.06em;
   margin-bottom: 8px;
 }
+
 .summary-card .value {
   font-size: 1.6rem;
   font-weight: 700;
@@ -86,14 +92,17 @@
   position: relative;
   overflow: hidden;
 }
+
 .account-card::before {
   content: '';
   position: absolute;
-  top: 0; left: 0;
+  top: 0;
+  left: 0;
   width: 4px;
   height: 100%;
   background: var(--account-color, var(--accent-teal));
 }
+
 .account-card:hover {
   border-color: var(--border-glow);
   box-shadow: var(--shadow-glow);
@@ -106,12 +115,14 @@
   letter-spacing: 0.04em;
   font-weight: 600;
 }
+
 .account-card .nickname {
   font-size: 1.1rem;
   font-weight: 600;
   margin-top: 4px;
   color: var(--text-primary);
 }
+
 .account-card .account-meta {
   display: flex;
   gap: 12px;
@@ -119,11 +130,13 @@
   font-size: 0.8rem;
   color: var(--text-muted);
 }
+
 .account-card .account-meta span {
   display: flex;
   align-items: center;
   gap: 4px;
 }
+
 .account-card .card-actions {
   display: flex;
   gap: 8px;
@@ -137,7 +150,10 @@
   gap: 24px;
 }
 
-.upload-section { margin-bottom: 24px; }
+.upload-section {
+  margin-bottom: 24px;
+}
+
 .upload-section h3 {
   font-size: 1rem;
   font-weight: 600;
@@ -162,16 +178,45 @@
 
 /* === Responsive === */
 @media (max-width: 1024px) {
-  .upload-layout { grid-template-columns: 1fr; }
-  .summary-grid { grid-template-columns: repeat(2, 1fr); }
+  .upload-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 768px) {
-  #sidebar { width: 64px; }
-  #sidebar .nav-brand h1, #sidebar .subtitle, #sidebar .nav-link span:not(.icon) { display: none; }
-  #sidebar .nav-link { justify-content: center; padding: 12px; }
-  #main-content { margin-left: 64px; padding: 16px; }
-  .summary-grid { grid-template-columns: 1fr; }
-  .accounts-grid { grid-template-columns: 1fr; }
-  .page-title { font-size: 1.4rem; }
+  #sidebar {
+    width: 64px;
+  }
+
+  #sidebar .nav-brand h1,
+  #sidebar .subtitle,
+  #sidebar .nav-link span:not(.icon) {
+    display: none;
+  }
+
+  #sidebar .nav-link {
+    justify-content: center;
+    padding: 12px;
+  }
+
+  #main-content {
+    margin-left: 64px;
+    padding: 16px;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .accounts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-title {
+    font-size: 1.4rem;
+  }
 }

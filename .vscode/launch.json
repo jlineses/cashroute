@@ -1,0 +1,47 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "CashRouteApplication",
+            "request": "launch",
+            "mainClass": "com.cashroute.CashRouteApplication",
+            "projectName": "financialtrap-server"
+        },
+        {
+            "type": "java",
+            "name": "Backend: Local Dev",
+            "request": "launch",
+            "mainClass": "com.cashroute.CashRouteApplication",
+            "cwd": "${workspaceFolder}/server",
+            "env": {
+                "DB_HOST": "localhost",
+                "DB_PORT": "5432",
+                "DB_NAME": "cashroute",
+                "DB_USERNAME": "cashroute",
+                "DB_PASSWORD": "changeme",
+                "GLMOCR_BASE_URL": "http://localhost:5002",
+                "OLLAMA_BASE_URL": "http://localhost:11434",
+                "OLLAMA_MODEL": "qwen3-vl:4b",
+                "QWEN3_EXTRACTION_ENABLED": "false",
+                "UPLOAD_PATH": "${workspaceFolder}/data/uploads"
+            }
+        },
+        {
+            "command": "npm run dev",
+            "name": "Frontend: Local Dev",
+            "request": "launch",
+            "type": "node-terminal",
+            "cwd": "${workspaceFolder}/client"
+        }
+    ],
+    "compounds": [
+        {
+            "name": "All: Local Dev",
+            "configurations": [
+                "Backend: Local Dev",
+                "Frontend: Local Dev"
+            ]
+        }
+    ]
+}

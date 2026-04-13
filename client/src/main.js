@@ -18,7 +18,7 @@ const pages = {
   settings: () => `
     <div class="page-header">
       <div><h1 class="page-title">Settings</h1>
-      <p class="page-subtitle">Configure your FinancialTrap instance</p></div>
+      <p class="page-subtitle">Configure your CashRoute instance</p></div>
     </div>
     <div class="card">
       <p class="text-secondary">Settings page coming in Phase 2. AI configuration, category management, and profile settings will be available here.</p>
@@ -75,7 +75,7 @@ document.addEventListener('page:init', (e) => {
 });
 
 // Toast helper
-window.showToast = function(message, type = 'info') {
+window.showToast = function (message, type = 'info') {
   let container = document.querySelector('.toast-container');
   if (!container) {
     container = document.createElement('div');

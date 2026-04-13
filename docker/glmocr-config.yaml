@@ -1,0 +1,83 @@
+server:
+  host: "0.0.0.0"
+  port: 5002
+  debug: true
+
+pipeline:
+  maas:
+    enabled: false   # Self-hosted mode
+
+  ocr_api:
+    api_host: ollama         # Docker service name
+    api_port: 11434
+    api_path: /api/generate  # Must use native Ollama endpoint (NOT /api/chat)
+    model: glm-ocr-ctx
+    api_mode: ollama_generate  # Required for Ollama vision compatibility
+    connect_timeout: 300       # Massive timeout for initial VRAM allocation
+    request_timeout: 600
+
+  layout:
+    enabled: true
+    model_dir: PaddlePaddle/PP-DocLayoutV3_safetensors
+    label_task_mapping:
+      text:
+        - abstract
+        - algorithm
+        - content
+        - doc_title
+        - figure_title
+        - paragraph_title
+        - reference_content
+        - text
+        - vertical_text
+        - vision_footnote
+        - seal
+        - formula_number
+      table:
+        - table
+      formula:
+        - display_formula
+        - inline_formula
+      skip:
+        - chart
+        - image
+      abandon:
+        - header
+        - footer
+        - number
+        - footnote
+        - aside_text
+        - reference
+        - footer_image
+        - header_image
+    id2label:
+      0: abstract
+      1: algorithm
+      2: aside_text
+      3: chart
+      4: content
+      5: display_formula
+      6: doc_title
+      7: figure_title
+      8: footer
+      9: footer_image
+      10: footnote
+      11: formula_number
+      12: header
+      13: header_image
+      14: image
+      15: inline_formula
+      16: number
+      17: paragraph_title
+      18: reference
+      19: reference_content
+      20: seal
+      21: table
+      22: text
+      23: vertical_text
+      24: vision_footnote
+
+result_formatter:
+  # "markdown" when Qwen3 is ON (Mode A).
+  # We use markdown since Qwen3 parses the text using the prompt.
+  output_format: markdown

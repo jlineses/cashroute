@@ -11,10 +11,10 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.financialtrap</groupId>
-    <artifactId>financialtrap-server</artifactId>
+    <groupId>com.cashroute</groupId>
+    <artifactId>cashroute-server</artifactId>
     <version>0.1.0-SNAPSHOT</version>
-    <name>FinancialTrap Server</name>
+    <name>CashRoute Server</name>
     <description>Financial report visualization backend</description>
 
     <properties>
@@ -63,7 +63,8 @@
             <artifactId>flyway-database-postgresql</artifactId>
         </dependency>
 
-        <!-- Apache PDFBox for PDF text extraction -->
+
+        <!-- Apache PDFBox — renders PDF pages to PNG images before GLM-OCR submission -->
         <dependency>
             <groupId>org.apache.pdfbox</groupId>
             <artifactId>pdfbox</artifactId>

@@ -3,8 +3,8 @@ server:
 
 spring:
   datasource:
-    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:financialtrap}
-    username: ${DB_USERNAME:financialtrap}
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:cashroute}
+    username: ${DB_USERNAME:cashroute}
     password: ${DB_PASSWORD:changeme}
     driver-class-name: org.postgresql.Driver
   jpa:
@@ -22,15 +22,16 @@ spring:
       max-file-size: 50MB
       max-request-size: 50MB
 
-financialtrap:
+cashroute:
   ai:
-    provider: ollama
+    provider: glm-ocr
+    glm-ocr:
+      base-url: ${GLMOCR_BASE_URL:http://localhost:5002}
+    qwen3-extraction:
+      enabled: ${QWEN3_EXTRACTION_ENABLED:true}
     ollama:
       base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
-      model: ${OLLAMA_MODEL:llama3.1}
-    ocr:
-      base-url: ${OCR_BASE_URL:http://localhost:8884}
-      endpoint: /tesseract
+      model: ${OLLAMA_MODEL:qwen3-vl:4b}
   currency:
     default: PHP
     symbol: "₱"

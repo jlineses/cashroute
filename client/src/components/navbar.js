@@ -11,7 +11,7 @@ export function renderNavbar(activePage, onNavigate) {
 
   return `
     <div class="nav-brand">
-      <h1>FinancialTrap</h1>
+      <h1>CashRoute</h1>
       <div class="subtitle">Personal Finance Dashboard</div>
     </div>
     <div class="nav-links">
